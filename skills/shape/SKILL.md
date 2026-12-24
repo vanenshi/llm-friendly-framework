@@ -39,11 +39,18 @@ that is shaped like a solution ("add a toggle for X") as the problem behind it.
 
 ## 3. Design
 
-1. Write the flow: the steps a person takes, from the first screen or command to the outcome.
-2. For a product with screens, draw each new screen as one self-contained HTML mockup in
-   `design/mockups/wi-<n>/`, with design-system components and tokens only. The change that
-   ships the work deletes the folder.
-3. Name the states: empty, loading, error, denied.
+Only for what the user sees. A change with no visible surface writes "No UI" and skips this.
+Rules for mockups: [product](../../docs/product.md) § Mockups.
+
+1. Write the flow: the entry point, each step, the end. Name the screen it lives on.
+2. Draw each new or reshaped screen as one self-contained HTML mockup in
+   `design/mockups/wi-<n>/`, with design-system components, tokens and variants only.
+3. Draw every state: empty, loading, error, success, no permission; the small screen.
+4. Write the final copy, in the product's language.
+5. Add no scope that the challenge did not keep.
+
+With the Intent plugin installed, use `journey` for step 1, `wireframe` for 2, `fortify` for 3
+and `articulate` for 4. Their output goes into the same folder and the same `## Shape` section.
 
 ## 4. Size
 
@@ -52,6 +59,17 @@ hour), M (about half a day), L (more: split it, or ask the owner).
 
 ## 5. Write
 
-Write `## Shape` into the WI: the verdict and its reason, the answers, the flow, the mockup
-path, the size. Rewrite `## Done when` so each line is "<role> <does> and <sees or gets>". Mark
-the WI as shaped. Then offer `item ready <n>`.
+Write `## Shape` into the WI:
+
+```
+**Story.** As a <role>, I <do> so that <value>. (<how often>)
+**Evidence.** <who asked; what they do today>
+**Verdict.** build | shrink: <one line>
+**Measure.** <the one thing we will see or count>
+**Design.** <the flow in steps>. States: <list>. Mockup: <path> or "No UI".
+**Size.** S | M | L: <why>. Hard to reverse: <data, ids, contracts, or "nothing">.
+```
+
+Then make the item night-ready ([product](../../docs/product.md) § Night-ready): rewrite
+`## Done when` so each line is "<role> <does> and <sees or gets>", add a denial line, the
+`Walk as:` line and `## Out of scope`. Mark the WI as shaped. Then offer `item ready <n>`.

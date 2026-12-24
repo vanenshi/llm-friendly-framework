@@ -1,7 +1,7 @@
 {
   "name": "llmfw",
   "description": "LLM-Friendly Framework: nested guides, modules, gates, and skills that let an agent plan, build, prove and ship work, in any language.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "vanenshi"
   }

@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.0
+
+Product work, so that an item is clear enough for the night run.
+
+- `docs/product.md`: the night-ready definition of a Work Item (ten checks), the mockup rules,
+  the evidence rule, iterations with a demo script, meetings.
+- New skill `brainstorm`: frame a whole new idea, walk the product as it is, propose items.
+- New skill `meeting`: decisions to `docs/knowledge/`, everything else to Work Items.
+- `shape` draws a mockup with every state and writes a fixed `## Shape` section. It names the
+  Intent plugin's skills as an optional tool for each design step.
+- `item ready` and `night` run the night-ready check; `night` parks an item that fails it.
+- `item iteration`; the Work Item template gains `Walk as:`, `## Out of scope` and `iteration`.
+- `walk` compares a screen with its mockup; `night` walks the demo script of the iteration.
+- New template `templates/brief.md`.
+
 ## 1.0.0
 
 A full rewrite. Nothing from 0.2.0 carries over unchanged.

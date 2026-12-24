@@ -35,16 +35,18 @@ agent (p-08).
    3. **Read the capture back** against the line. It passes only if it shows the value that
       only this change produces.
    4. Read `server.log` since the last line. An error or a stack trace fails the line.
-5. Walk the states around each line: empty, denied (a role without the permission), a reload,
+5. If the WI links a mockup, compare the screen with it: the same parts, the same copy, the
+   same states. A difference fails the line, with both captures.
+6. Walk the states around each line: empty, denied (a role without the permission), a reload,
    the second language or layout direction if the product has one.
-6. For a `bug` WI: first reproduce the bug on the main branch and capture it.
-7. Write `walk.md`:
+7. For a `bug` WI: first reproduce the bug on the main branch and capture it.
+8. Write `walk.md`:
 
    ```
    | Done when | Verdict | Capture | What it shows |
    ```
 
-8. Stop the product. Close what you opened. Return the path of `walk.md` and the count of FAILs.
+9. Stop the product. Close what you opened. Return the path of `walk.md` and the count of FAILs.
 
 ## Verdict rules
 
