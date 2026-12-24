@@ -1,135 +1,68 @@
 # Principles
 
-Non-negotiable principles for every change in a repo that adopts this framework. Rule files in
-`conventions/` implement these; when a rule file and a principle conflict, the principle wins.
+Twelve rules that hold in every repository that uses this framework. Each has a stable ID. Cite
+the ID in a review, a plan or a commit. IDs are append-only: never renumber, never reuse.
 
-Each principle has a stable ID `con-NN`. A project copies this file to `docs/CONSTITUTION.md`,
-keeps the IDs, and appends its own principles from `con-20` upward (`con-01`–`con-19` are reserved
-for the framework so an upgrade never collides).
+A project adds its own principles from `p-50` upward.
 
-## con-01 — Correct by design, not merely working
+## p-01: Borders before instructions
 
-Default to the solution that is correct by design. Minimal code is good; minimal correctness is
-not. No silent technical debt: a deliberate shortcut is named at the code (`// DEBT #N: what —
-ceiling`) and indexed in the debt ledger (`llm-10`). A workaround presented as the solution is a lie
-the next reader has to discover.
+"The code for X" is one folder. If it is not, no guide can attach to it, and every task reads
+the whole repository. Fix the borders first, then write the guides. ([modules](docs/modules.md))
 
-## con-02 — Root cause over symptom
+## p-02: A guide lives next to its code
 
-When the clean fix lives in another layer — the schema, a module's contracts surface, the API
-contract, an upstream library — propose that change as the primary path instead of patching around
-it at the call site. Upstream first: check the tracker, the changelog and the published artifact
-before writing a local workaround.
+The root `AGENTS.md` is an index. A rule that holds in one module lives in that module's guide,
+and the agent loads it only when it works there. ([guides](docs/guides.md))
 
-## con-03 — One source of truth per rule
+## p-03: Recipes before rules
 
-A business rule (authorization, eligibility, pricing, validation, naming) lives in exactly one
-place; everything else calls or references it. Never re-derive it, never branch on a proxy (an id
-range, a name pattern, a kind string) that only correlates with it. If two sides must agree (UI and
-API, cache and store), add a test that they agree or redesign so one implementation exists.
+The model already writes good code. A guide holds what the model cannot know: where things live
+here, how a common change is made here, and what went wrong here before. No general coding rules.
 
-## con-04 — Conventions are captured, not remembered
+## p-04: One home per fact
 
-When a convention is appointed ("from now on…", "always…", "we use X not Y"): a cross-cutting
-principle is appended here with the next free `con-NN`; a code-level rule goes to `conventions/`
-per the self-update protocol. Chat memory is not a rule store. A rule that is not written down does
-not exist for the next session.
+Every durable fact has one owning file. Every other file points at it. Trust order: code, then
+tests, then documents. A statement without a pointer is a hint, not a source.
+([documents](docs/documents.md))
 
-## con-05 — Comments address the next reader
+## p-05: Prose does not fail a build
 
-A comment states what the code cannot: an invariant, an external constraint, a deliberate ceiling —
-at most 3 lines. Banned: narrating the next line, addressing the reviewer, commented-out code, a
-bare `TODO` with no `DEBT #N`.
+A rule that was broken twice becomes a gate. The sentence stays as the explanation; the machine
+enforces it. One file lists every gate, and people, agents, hooks and CI all run that file.
+([gates](docs/gates.md))
 
-## con-06 — Make invalid states unrepresentable
+## p-06: Never weaken a gate
 
-If a value can hold a combination that must never exist, the type is wrong. Use sum types, enums,
-records and database constraints so wrong states cannot be constructed. ✓ a discriminated
-`Result` type ✗ two nullable booleans that can both be true.
+No skipped test, no raised threshold, no new suppression, no filtered output. A baseline count
+only goes down. A red gate is the system working.
 
-## con-07 — Name things after the question they answer
+## p-07: Tests are the current truth
 
-A name states intent, not a technical approximation. ✓ `eligible-approvers`
-✗ `users-with-capability` used to mean the same thing. When the honest name does not match what the
-code does, fix the code or the name — the mismatch is the design bug.
+What the product does now is the test suite, not a document. Each "Done when" line of a Work Item
+becomes a test whose title names who acts and what they get. ([proof](docs/proof.md))
 
-## con-08 — Delete, don't comment out
+## p-08: The builder does not grade its own work
 
-Dead code is a claim the next reader must disprove. Unused code, flags and stale comments are
-deleted, not kept "in case" — version control remembers.
+A fresh agent reviews the plan. A fresh agent walks the product. A fresh agent reviews the diff.
+None of them gets the builder's reasoning; each gets only the Work Item and the result.
 
-## con-09 — No speculative code
+## p-09: A claim is not evidence
 
-Code exists only when a caller needs it today. No interface with one implementation, no config for
-a value that never changes, no message bus before the first asynchronous need is real. YAGNI stops
-at correctness: never simplify away validation at a trust boundary, error handling that prevents
-data loss, security, or accessibility.
+A report, a label and "it passes" are claims. Evidence is a measurement at the exact commit: a
+gate exit code, a test name, a screenshot that only the change can produce.
 
-## con-10 — Dependencies are debt
+## p-10: Out of scope goes on paper
 
-Before adding a package: can the platform, the standard library, or an already-installed dependency
-do it? Adding one needs a stated reason and is an **ask-first** action in `AGENTS.md`. Never add one
-to save ten lines.
+A bug or debt found in the middle of a task becomes a handoff or a Work Item. Never fix it inline,
+never keep it in the chat. A deliberate shortcut names its ceiling at the code and in a handoff.
 
-## con-11 — Tests check behavior, not implementation
+## p-11: Work state has one owner and one writer
 
-Refactoring internals without changing behavior must not break tests; if it does, the tests test
-the wrong thing. Assert on inputs, outputs and observable effects (rows, responses, emitted events),
-never on call order or a mock of every internal collaborator.
+The tracker holds the state of the work. One skill writes it. No label, file or chat message
+carries a second copy. ([work](docs/work.md))
 
-## con-12 — Deny by default
+## p-12: Answer first, in plain words
 
-Every entry point declares its access explicitly — anonymous or a named requirement — with no
-third state. An entry point with neither fails at startup or at build, never at request time in
-production.
-
-## con-13 — Validate at the boundary, trust inside
-
-Untrusted data is validated once, completely, where it enters. Inside, code works with clean typed
-data. Defensive null-checks sprinkled through internal code mean nobody knows where validation
-happened — that is the defect, not the safety.
-
-## con-14 — Fail loudly, never silently
-
-A failure discovered in three months is worse than one that stops the request today. Errors are
-typed and carry a stable, greppable key the client branches on. An empty `catch`, a swallowed
-rejected promise, or a log-and-continue on a write path is a bug scheduled for later.
-
-## con-15 — Culture is never ambient
-
-Data at rest is UTC instants, ASCII digits, and typed money (amount + currency, or a unit-suffixed
-column). Locale-aware formatting happens only at the display edge. No code path reads or sets a
-process-global culture.
-
-## con-16 — Automate mechanics, surface decisions
-
-A line that could only ever be written one way is **machinery**: it lives in one named place and
-runs automatically. A line where a competent developer could reasonably choose differently is a
-**decision**: it stays at the call site, greppable. Test: delete the line — did you break the
-machine (automate it) or change what the system means (show it)?
-
-Automatic is not invisible. An automated mechanic owes the reader: one named implementation, one
-line in the owning convention file saying it happens and where, and one test that fails when it
-stops happening. Magic whose absence you cannot detect is the actual problem.
-
-## con-17 — Boundaries before code
-
-Before touching a module, name the boundary you are inside and the contract you cross. A change
-that crosses a module boundary any way other than the documented door (contracts surface, event,
-public API) is a design change — stop and surface it before writing it.
-
-## con-18 — Verify before "done"
-
-Run the gate, paste the real output tail. A filtered gate (`… | grep -v`) is a passing grep, not a
-passing check. Never report an earlier green run as current if code changed since. Evidence means
-command output, not an assertion that it passed.
-
-## con-19 — Scope stays clean
-
-Out-of-scope work found mid-task becomes a handoff file, never an inline fix and never a "want me
-to also…?" offer. A trivial fix on a line already being edited is the only exception.
-
----
-
-This file is append-only: a principle is added with the next free `con-NN`, never renumbered or
-reused. Projects append from `con-20`.
+A reply starts with the answer in one sentence. Evidence follows, then the decisions the reader
+must make. Short sentences, one term for one thing. ([communication](docs/communication.md))

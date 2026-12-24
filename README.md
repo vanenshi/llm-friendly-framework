@@ -1,117 +1,97 @@
-# LLM-Friendly Framework
+# LLM-Friendly Framework (llmfw)
 
-A stack-agnostic operating system for codebases that are written and maintained by AI agents at
-least as often as by humans. It is a set of **documents, templates and machine-checked gates**, not
-a library. Claude Code users install it as a plugin and run `/llmfw:adopt`; any other agent gets
-the same folder plus a paste-ready prompt — the agent does the rest.
+A way to organize a codebase so that AI agents can plan, build, prove and ship work in it,
+with a person asleep. It is Markdown, templates, skills and three POSIX shell scripts. It has
+no dependency on a language, a framework, a package manager or a tracker.
 
-An agent works through `grep`, file paths and a limited context window. It cannot hold a
-conversation's worth of tribal knowledge, and it will confidently violate any rule that exists only
-in someone's head. This framework makes every rule either **greppable prose with a stable ID** or
-**a gate that fails the build** — and it moves rules from the first form to the second the moment
-they are violated twice.
+The idea in one paragraph: an agent works through file paths and a limited context. A
+thousand-line rules file is forgotten by the middle of the task. So put the code for one
+product area in one folder, put a short guide next to it, turn every repeated mistake into a
+gate, and make a different agent check the result in the running product. Background and
+numbers: [Nested AGENTS.md and Modular Monolith](https://vanenshi.com/blog/nested-agents-md-modular-monolith).
 
-## What you get
+## The seven parts
 
-| Layer           | Folder          | What it is                                                                                           |
-| --------------- | --------------- | ---------------------------------------------------------------------------------------------------- |
-| Principles      | `PRINCIPLES.md` | Non-negotiables (`con-NN`) that override every rule file                                             |
-| Conventions     | `conventions/`  | Rule files with stable IDs (`llm-`, `vs-`, `err-`, `tst-`, `vc-`, `doc-`) and a self-update protocol |
-| Agent contracts | `agents/`       | Root `AGENTS.md` + nested scope cards, and how nesting works                                         |
-| Gates           | `gates/`        | `check-repo.mjs` (config-driven repo-shape checks), Oxlint base config + custom rules, stack recipes |
-| Adoption        | `adoption/`     | Step-by-step for new projects, existing projects, monorepos, cross-repo systems                      |
-| Workflow        | `workflow/`     | Truth → gates → plans → handoffs; the minimum viable process and how to grow it                      |
-| Skills          | `skills/`       | Claude Code plugin skills: `audit`, `adopt`, `bootstrap`, `discover`, plus one loader per rule file  |
-| Hooks           | `hooks/`        | `PreToolUse` hook that blocks hand-edits to generated output before they happen (`llm-08`)           |
-| Prompts         | `prompts/`      | Paste-ready equivalents of the skills for agents other than Claude Code                              |
+| #   | Part                  | In one line                                                             | Read                                          |
+| --- | --------------------- | ----------------------------------------------------------------------- | --------------------------------------------- |
+| 1   | Nested guides         | a short `AGENTS.md` next to the code; the root is an index              | [docs/guides.md](docs/guides.md)               |
+| 2   | Modules and slices    | one folder per product area, one file per operation, one door           | [docs/modules.md](docs/modules.md)             |
+| 3   | Gates                 | one gate list; a rule broken twice becomes a red build                  | [docs/gates.md](docs/gates.md)                 |
+| 4   | Design-system gates   | a component owns its look; a call site places it, never restyles it     | [docs/design-system.md](docs/design-system.md) |
+| 5   | Skills                | one skill per step of work and per set of repeating files               | [docs/work.md](docs/work.md)                   |
+| 6   | Proof                 | tests per operation, then a fresh agent walks the running product       | [docs/proof.md](docs/proof.md)                 |
+| 7   | Clean communication   | answer first, plain English, evidence with every "done"                 | [docs/communication.md](docs/communication.md) |
+
+The twelve rules behind them are in [PRINCIPLES.md](PRINCIPLES.md). Which file owns which fact:
+[docs/documents.md](docs/documents.md).
+
+## Skills
+
+| Say something like                              | Skill      | It does                                                          |
+| ----------------------------------------------- | ---------- | ---------------------------------------------------------------- |
+| "what is this repo missing?"                    | `audit`    | a read-only score against the framework                          |
+| "adopt the framework here"                      | `adopt`    | six phases, each a small change that ends green                  |
+| "add a module / an endpoint for X"              | `module`   | every repeating file, copied from the nearest one                |
+| "write the guide for this module"               | `guide`    | Owns, map, Not here, Recipes, Incidents, Gate                    |
+| "capture this idea" / "what is next?"           | `item`     | the Work Items and their state                                   |
+| "is this feature worth building?"               | `shape`    | a product challenge, the flow, the size, a verdict               |
+| "plan Work Item 12"                             | `plan`     | a plan with proof for each "Done when" line, reviewed cold       |
+| "build the plan"                                | `build`    | task by task, tests with the code, gates, one commit             |
+| "prove it works"                                | `walk`     | a fresh agent uses the product and checks each "Done when" line  |
+| "review before merge"                           | `review`   | a fresh agent returns `SHIP` or `BLOCK` for the exact commit     |
+| "work the queue down tonight"                   | `night`    | plan, build, walk, review and merge, unattended, three at a time |
+| (during any task, for an out-of-scope finding)  | `handoff`  | one self-contained file for the next session                     |
+
+With the plugin, each is also a command: `/llmfw:night`, `/llmfw:walk`, and so on.
 
 ## Install
 
-**Claude Code** — inside a session:
+**Claude Code**, inside a session:
 
 ```
 /plugin marketplace add vanenshi/llm-friendly-framework
 /plugin install llmfw@llm-friendly-framework
 ```
 
-Everything the plugin adds is a **skill**: Claude picks it up from what you ask, no command needed.
-The hook in `hooks/` activates with the plugin.
+Then say "audit this repo against llmfw", and after that "adopt the framework here".
 
-**Any other agent** (Codex, Cursor, Copilot) — clone or copy this folder next to your repo and paste
-the matching file from `prompts/`, with `<FRAMEWORK_PATH>` filled in.
+**Any other agent**: clone this repository next to yours and tell the agent to follow
+`skills/adopt/SKILL.md`. A skill is a plain Markdown procedure; its links are relative.
 
-## How to use it
-
-With the plugin installed, open Claude Code in your repo and ask in plain words:
-
-| Say something like                                        | Skill that answers  | Other agents paste                                             |
-| --------------------------------------------------------- | ------------------- | -------------------------------------------------------------- |
-| "audit this repo against the framework, change nothing"   | `llmfw:audit`       | [`prompts/audit.md`](prompts/audit.md)                         |
-| "find the conventions this codebase already follows"      | `llmfw:discover`    | part of `apply-to-existing.md`                                 |
-| "adopt the llm-friendly framework here"                   | `llmfw:adopt`       | [`prompts/apply-to-existing.md`](prompts/apply-to-existing.md) |
-| "bootstrap a new project with the framework"              | `llmfw:bootstrap`   | [`prompts/bootstrap-new.md`](prompts/bootstrap-new.md)         |
-
-`/llmfw:audit` etc. also work when you want to force a specific skill. `adopt` runs `discover`,
-then the audit, then the phased plan in [`adoption/existing-project.md`](adoption/existing-project.md)
-— never a big-bang rewrite. `bootstrap` follows [`adoption/new-project.md`](adoption/new-project.md).
-
-After adoption the rule files keep loading the same way: ask about errors, tests, slices, commits,
-and the matching `llmfw:errors`, `llmfw:testing`, `llmfw:vertical-slices`, `llmfw:version-control`
-skill reads the one rule file that applies (`conventions/README.md` § Loading). Agents without the
-plugin use the routing table in `AGENTS.md` for the same effect.
-
-## The five ideas, in one screen
-
-1. **One home per fact.** Every durable fact — a rule, a term, a decision, a debt — has exactly one
-   owning document. Everything else points at it. Duplicated prose drifts; drifted prose is what the
-   next agent implements against. (`conventions/documents.md`)
-2. **Rules have IDs, IDs are append-only.** `llm-03`, `vs-05`, `con-11`. Cite them in reviews and
-   commits. Never renumber, never reuse. (`conventions/README.md`)
-3. **Prose does not fail a build.** A rule violated twice becomes a lint rule, an architecture test,
-   or a `check-repo.mjs` check. The prose stays as the explanation; the machine enforces.
-   (`gates/README.md`)
-4. **Vertical slices behind explicit doors.** One file per use case, modules that reach each other
-   only through a named contracts surface, every registration an explicit greppable list — no
-   reflection scans, no barrels, no magic. (`conventions/vertical-slices.md`)
-5. **Nested agent contracts.** A root `AGENTS.md` holds the whole-repo contract in pointers; each
-   module or package holds a ≤40-line card of what an agent must not get wrong _there_. The card
-   nearest the file wins. (`agents/nesting.md`)
-
-## Folder map
+## What a project looks like after adoption
 
 ```
-llm-friendly-framework/
-├── README.md                    ← you are here
-├── CHANGELOG.md                 ← one entry per FRAMEWORK_VERSION
-├── ROADMAP.md                   ← ordered next steps, each with an acceptance check
-├── PRINCIPLES.md                ← con-NN, override everything
-├── .claude-plugin/              ← plugin.json + marketplace.json (Claude Code install)
-├── skills/                      ← audit / adopt / bootstrap / discover + one loader per rule file
-├── hooks/                       ← PreToolUse gate: no hand-edits to generated output
-├── prompts/                     ← same entry points as paste-ready prompts, for other agents
-├── adoption/                    ← discover / new / existing / monorepo / cross-repo
-├── conventions/                 ← rule files + routing table + self-update protocol
-├── agents/                      ← nesting model + templates (AGENTS.md, scope card, ADR, handoff…)
-├── gates/                       ← check-repo.mjs, oxlint config + custom rules, stack recipes
-├── workflow/                    ← plans, handoffs, definition of done
-├── llmfw.config.json            ← this repo runs its own check-repo gate
-└── .github/workflows/ci.yml     ← fixtures + check-repo on every push
+AGENTS.md  CLAUDE.md            the index, and its one-line pointer
+REVIEW.md  ARCHITECTURE.md      what the reviewer checks; the current shape
+gates.conf  patterns.conf       the only gate list; the forbidden patterns
+scripts/gates.sh                the gate runner
+scripts/check-repo.sh           keeps the guides honest
+scripts/check-patterns.sh       turns a text rule into a red build
+<modules>/AGENTS.md             the rules between modules
+<modules>/<module>/AGENTS.md    one guide per module, next to its code and tests
+docs/adr/  docs/lessons/        decisions; mistakes and the rules they produced
+.agents/handoffs/               out-of-scope work, one file each
+.agents/plans/  .agents/night/  local, gitignored: plans and night-run state
 ```
 
-## Compatibility
+## The scripts
 
-- **Any stack.** Rule files are written against concepts (slice, module, contracts door, generated
-  output). `gates/stacks/*.md` maps each concept to concrete tooling for TypeScript/Node, .NET,
-  Python and Go. Add a stack by adding one file.
-- **Any agent.** `AGENTS.md` is the vendor-neutral contract file (read by Codex, Cursor, Copilot,
-  Claude Code). `CLAUDE.md` contains only `@AGENTS.md`. Other vendors' files get the same one-line
-  import or a symlink — never a second copy.
-- **Any layout.** Single repo, monorepo, or many repos sharing contracts — see `adoption/`.
+| Script                                                   | Does                                                      |
+| -------------------------------------------------------- | --------------------------------------------------------- |
+| [`scripts/gates.sh`](scripts/gates.sh)                   | runs `gates.conf`: the merge set, a subset, or all        |
+| [`scripts/check-repo.sh`](scripts/check-repo.sh)         | missing guide, missing pointer, long guide, stale path, dead link |
+| [`scripts/check-patterns.sh`](scripts/check-patterns.sh) | forbidden text per `patterns.conf`, with a count that only goes down |
+| [`hooks/stop-gates.sh`](hooks/stop-gates.sh)             | plugin stop hook: runs the `fast` gates before a turn ends |
 
-## Versioning
+They need only the standard POSIX tools (`sh`, `grep`, `sed`) and, when present, `git`. Run their own test with
+`sh scripts/test.sh`.
 
-This framework is versioned (`FRAMEWORK_VERSION` below). A project records the version it adopted
-in its `AGENTS.md` header so an upgrade is a diff, not archaeology. Rule IDs inside the framework
-are append-only across versions.
+## This repository uses itself
 
-`FRAMEWORK_VERSION: 0.2.0`
+`sh scripts/gates.sh` runs the guide check, the skill check and the script test on this
+repository. CI runs the same command.
+
+## Version
+
+`FRAMEWORK_VERSION: 1.0.0`. A project writes the version it adopted in its root `AGENTS.md`.
+Changes: [CHANGELOG.md](CHANGELOG.md). Next steps: [ROADMAP.md](ROADMAP.md).

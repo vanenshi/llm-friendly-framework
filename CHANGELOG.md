@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.0.0
+
+A full rewrite. Nothing from 0.2.0 carries over unchanged.
+
+- **No language or framework dependency.** Node, npm, the Oxlint plugin, dependency-cruiser
+  config and the per-stack recipes are gone. The framework is Markdown plus three POSIX shell
+  scripts.
+- **Nested guides** follow the three levels of the blog post: a root index, a guide for the
+  rules between modules, and one guide per module with fixed parts (Owns, map, Not here,
+  Recipes, Incidents, Gate). `scripts/check-repo.sh` keeps them honest.
+- **One gate list.** `gates.conf` and `scripts/gates.sh` replace `check-repo.mjs` and
+  `llmfw.config.json`. `scripts/check-patterns.sh` and `patterns.conf` turn a text rule into a
+  gate, with a baseline that only goes down.
+- **Design-system gates**: a component owns its look, and a call site never restyles it.
+- **Workflow skills**: `audit`, `adopt`, `module`, `guide`, `item`, `shape`, `plan`, `build`,
+  `walk`, `review`, `night`, `handoff`. The old skills that loaded one rule file each are gone.
+- **Proof**: every "Done when" line gets a test and a walk by a separate agent.
+- **Night worker**: the `night` skill works a queue of Ready Work Items down unattended.
+- **Clean communication**: reply rules, in `docs/communication.md` and the root guide template.
+- The hook is now a `Stop` hook that runs the `fast` gates. The `PreToolUse` hook that blocked
+  edits to generated output is gone; use a `patterns.conf` stanza or a file permission instead.
+- Principle IDs are new: `p-01` to `p-12`. The `con-NN` and the rule-file IDs (`llm-`, `vs-`,
+  `err-`, `tst-`, `vc-`, `doc-`) are retired. A project that cites them keeps its own copy.
+- `prompts/`, `adoption/`, `conventions/`, `agents/`, `gates/` and `workflow/` are removed;
+  their content is in `docs/`, `templates/` and `skills/`.
+
+
 ## 0.2.0
 
 - Packaged as a Claude Code plugin (`llmfw`): `.claude-plugin/plugin.json` + `marketplace.json`,
