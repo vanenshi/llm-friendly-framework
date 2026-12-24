@@ -1,13 +1,12 @@
 {
-  "description": "Block edits to generated output before they happen (llm-08).",
+  "description": "Run the project's fast gates before the agent ends a turn.",
   "hooks": {
-    "PreToolUse": [
+    "Stop": [
       {
-        "matcher": "Edit|Write|MultiEdit",
         "hooks": [
           {
             "type": "command",
-            "command": "node ${CLAUDE_PLUGIN_ROOT}/hooks/block-generated-edit.mjs"
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/stop-gates.sh\""
           }
         ]
       }

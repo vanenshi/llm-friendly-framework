@@ -3,12 +3,12 @@
   "owner": {
     "name": "vanenshi"
   },
-  "description": "Conventions, agent contracts and machine-checked gates for AI-maintained codebases.",
+  "description": "Nested guides, module borders, gates and workflow skills for codebases that AI agents write.",
   "plugins": [
     {
       "name": "llmfw",
       "source": "./",
-      "description": "LLM-Friendly Framework — docs, conventions and gates for codebases written and maintained by AI agents."
+      "description": "LLM-Friendly Framework: nested guides, modules, gates, and skills that let an agent plan, build, prove and ship work, in any language."
     }
   ]
 }
