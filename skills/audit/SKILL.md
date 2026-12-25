@@ -26,7 +26,7 @@ Answer YES, PARTIAL or NO for each line, with one piece of evidence.
 | 10 | Critical flows run end to end in a gate; test titles name role and outcome                    | [proof](../../docs/proof.md)                   |
 | 11 | `## Run and walk` lets a fresh agent start, seed, sign in and drive the product               | [proof](../../docs/proof.md)                   |
 | 12 | A `REVIEW.md` and a reviewer that does not share the builder's context                        | [review](../review/SKILL.md)                   |
-| 13 | Work Items with "Done when" lines; one writer of the state                                    | [work](../../docs/work.md)                     |
+| 13 | Work Items pass the night-ready check; screens have a mockup; one writer of the state         | [product](../../docs/product.md)               |
 | 14 | Skills for the flow (plan, build, walk, night) and for repeating files (module, guide)        | [work](../../docs/work.md)                     |
 | 15 | Handoffs, lessons and ADRs each have one home                                                 | [documents](../../docs/documents.md)           |
 | 16 | Reply rules are in the repository's own root guide                                            | [communication](../../docs/communication.md)   |

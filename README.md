@@ -10,7 +10,7 @@ product area in one folder, put a short guide next to it, turn every repeated mi
 gate, and make a different agent check the result in the running product. Background and
 numbers: [Nested AGENTS.md and Modular Monolith](https://vanenshi.com/blog/nested-agents-md-modular-monolith).
 
-## The seven parts
+## The eight parts
 
 | #   | Part                  | In one line                                                             | Read                                          |
 | --- | --------------------- | ----------------------------------------------------------------------- | --------------------------------------------- |
@@ -19,8 +19,9 @@ numbers: [Nested AGENTS.md and Modular Monolith](https://vanenshi.com/blog/neste
 | 3   | Gates                 | one gate list; a rule broken twice becomes a red build                  | [docs/gates.md](docs/gates.md)                 |
 | 4   | Design-system gates   | a component owns its look; a call site places it, never restyles it     | [docs/design-system.md](docs/design-system.md) |
 | 5   | Skills                | one skill per step of work and per set of repeating files               | [docs/work.md](docs/work.md)                   |
-| 6   | Proof                 | tests per operation, then a fresh agent walks the running product       | [docs/proof.md](docs/proof.md)                 |
-| 7   | Clean communication   | answer first, plain English, evidence with every "done"                 | [docs/communication.md](docs/communication.md) |
+| 6   | Product work          | brainstorm, mockups, and items clear enough to build unattended         | [docs/product.md](docs/product.md)             |
+| 7   | Proof                 | tests per operation, then a fresh agent walks the running product       | [docs/proof.md](docs/proof.md)                 |
+| 8   | Clean communication   | answer first, plain English, evidence with every "done"                 | [docs/communication.md](docs/communication.md) |
 
 The twelve rules behind them are in [PRINCIPLES.md](PRINCIPLES.md). Which file owns which fact:
 [docs/documents.md](docs/documents.md).
@@ -33,8 +34,10 @@ The twelve rules behind them are in [PRINCIPLES.md](PRINCIPLES.md). Which file o
 | "adopt the framework here"                      | `adopt`    | six phases, each a small change that ends green                  |
 | "add a module / an endpoint for X"              | `module`   | every repeating file, copied from the nearest one                |
 | "write the guide for this module"               | `guide`    | Owns, map, Not here, Recipes, Incidents, Gate                    |
+| "I have a new idea" / "what should we build?"   | `brainstorm` | a product frame, then a proposal of Work Items                 |
+| "here are the meeting notes"                    | `meeting`  | decisions to the knowledge base, the rest to Work Items          |
 | "capture this idea" / "what is next?"           | `item`     | the Work Items and their state                                   |
-| "is this feature worth building?"               | `shape`    | a product challenge, the flow, the size, a verdict               |
+| "is this feature worth building?"               | `shape`    | a product challenge, the flow, a mockup, the size, a verdict     |
 | "plan Work Item 12"                             | `plan`     | a plan with proof for each "Done when" line, reviewed cold       |
 | "build the plan"                                | `build`    | task by task, tests with the code, gates, one commit             |
 | "prove it works"                                | `walk`     | a fresh agent uses the product and checks each "Done when" line  |
@@ -93,5 +96,5 @@ repository. CI runs the same command.
 
 ## Version
 
-`FRAMEWORK_VERSION: 1.0.0`. A project writes the version it adopted in its root `AGENTS.md`.
+`FRAMEWORK_VERSION: 1.1.0`. A project writes the version it adopted in its root `AGENTS.md`.
 Changes: [CHANGELOG.md](CHANGELOG.md). Next steps: [ROADMAP.md](ROADMAP.md).

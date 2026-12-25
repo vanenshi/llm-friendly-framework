@@ -20,6 +20,9 @@ the document.
 | `gates.conf`, `patterns.conf`     | every gate and every forbidden pattern                            | a rule becomes a gate                        |
 | `docs/adr/NNNN-<slug>.md`         | one major architecture decision that code cannot show             | such a decision is made; numbers append-only |
 | `docs/lessons/<date>-<slug>.md`   | one mistake and the rule it produced                              | a repeated mistake teaches a rule            |
+| `docs/product/brief.md`           | the product frame and the owner's decisions and constraints       | the owner decides something                  |
+| `docs/knowledge/`                 | what meetings settled, with date and source                       | through the `meeting` skill                  |
+| `design/mockups/wi-<n>/`          | the mockup of one Work Item, until it ships                       | deleted by the change that ships the item    |
 | test titles                       | what the product does now                                         | behaviour changes                            |
 | the tracker                       | what is not built yet, and the state of the work                  | through the `item` skill only                |
 | `.agents/handoffs/<date>-<slug>.md` | out-of-scope work nobody has picked up                          | deleted when the work lands or is refused    |

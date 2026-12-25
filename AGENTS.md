@@ -43,4 +43,4 @@ sh scripts/gates.sh
 - Name one stack's tool as a requirement. A tool name is an example, and the text says so.
 - Renumber or reuse a principle ID.
 
-`FRAMEWORK_VERSION: 1.0.0`
+`FRAMEWORK_VERSION: 1.1.0`

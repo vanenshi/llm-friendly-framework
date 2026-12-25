@@ -72,4 +72,4 @@ the decisions the reader must make. Short sentences, one term for one thing, exa
 | Tool | Version here | What changed |
 | ---- | ------------ | ------------ |
 
-`FRAMEWORK_VERSION: 1.0.0`
+`FRAMEWORK_VERSION: 1.1.0`

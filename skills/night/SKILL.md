@@ -53,6 +53,9 @@ the files.
    number, title, state, priority, blockers and their states.
 3. **Ready** means: state `Ready`, no open question, every blocker `Done`. Order: priority,
    then the number of WIs it unblocks, then its number.
+   Check each ready WI against [product](../../docs/product.md) § Night-ready. A WI that fails
+   is parked now, with the failed check as the question. Never build from a vague item: a wrong
+   feature costs more than a parked one.
 4. Update the main branch. Gate it once in a throwaway worktree with `sh scripts/gates.sh all`.
    Record each gate's exit code in `queue.md` as the **baseline**. A gate that is red here is
    not a WI's to fix.
@@ -123,7 +126,8 @@ capture yourself.
   load, a port in use, missing seed data) goes to every live worker, with a dated `CORRECTED`
   line in `decisions.md`.
 - **Nothing ready and nothing in flight:** run the full end-to-end suite once on the main
-  branch. A failure becomes a handoff. Then the night ends.
+  branch, and walk the demo script of the iteration with a fresh walker. A failure becomes a
+  handoff. Then the night ends.
 - **A usage limit or a crash:** schedule a resume. The files are the state.
 - Bounded means scope, never effort: park the WI, keep the run.
 
